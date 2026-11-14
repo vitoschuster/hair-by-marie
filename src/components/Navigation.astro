@@ -1,42 +1,222 @@
 ---
-const links = [
-  { href: '#usluge', label: 'Usluge' },
-  { href: '#galerija', label: 'Naši radovi' },
-  { href: '#cjenik', label: 'Cjenik' },
-  { href: '#o-nama', label: 'Salon' },
-  { href: '#kontakt', label: 'Kontakt' },
-];
+import Icon from './Icon.astro';
+import { navLinks, site } from '../data/site';
 ---
+
 <header class="site-header">
-  <nav class="nav-shell" aria-label="Glavni izbornik">
-    <a href="/" class="wordmark" aria-label="Hair by Marie — početna">hair&nbsp;<em>by</em>&nbsp;marie<span>FRIZERSKI SALON · ZAGREB</span></a>
-    <ul class="desktop-links">{links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
-    <a class="nav-booking" href="https://www.sredime.hr/zagreb/salon-hair-by-marie" target="_blank" rel="noopener noreferrer">Rezerviraj termin <span aria-hidden="true">↗</span></a>
-    <button id="mobile-menu-btn" class="menu-toggle" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
-  </nav>
+  <div class="container bar">
+    <a href="/" class="wordmark" aria-label="Hair by Marie, početna">
+      <span class="wordmark-name">Hair by Marie</span>
+      <span class="wordmark-tag">Beauty &amp; Health</span>
+    </a>
+
+    <nav class="links" aria-label="Glavni izbornik">
+      <ul>
+        {navLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="phone num" href={site.phoneHref}>{site.phoneLabel}</a>
+      <a class="btn btn-primary btn-sm" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Rezerviraj termin</a>
+    </div>
+
+    <button id="mobile-menu-btn" class="menu-toggle" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="mobile-menu">
+      <Icon name="menu" size={24} />
+    </button>
+  </div>
 </header>
-<dialog id="mobile-menu" class="menu-dialog" aria-label="Izbornik">
-  <div class="menu-top"><span class="wordmark">hair&nbsp;<em>by</em>&nbsp;marie</span><button id="mobile-menu-close" aria-label="Zatvori izbornik">Zatvori <span aria-hidden="true">×</span></button></div>
-  <nav aria-label="Mobilni izbornik"><ul>{links.map((link, i) => <li><a href={link.href}><small>0{i + 1}</small>{link.label}<span aria-hidden="true">↗</span></a></li>)}</ul></nav>
-  <a class="button" href="https://www.sredime.hr/zagreb/salon-hair-by-marie" target="_blank" rel="noopener noreferrer">Rezerviraj na SrediMe <span aria-hidden="true">↗</span></a>
-  <a class="menu-phone" href="tel:+385919307334">+385 91 930 7334</a>
+
+<dialog id="mobile-menu" class="menu" aria-label="Izbornik">
+  <div class="menu-top">
+    <span class="wordmark-name">Hair by Marie</span>
+    <button id="mobile-menu-close" class="menu-toggle" aria-label="Zatvori izbornik">
+      <Icon name="close" size={24} />
+    </button>
+  </div>
+  <nav aria-label="Mobilni izbornik">
+    <ul>
+      {navLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="menu-actions">
+    <a class="btn btn-primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Rezerviraj termin</a>
+    <a class="btn btn-outline num" href={site.phoneHref}><Icon name="phone" size={16} />{site.phoneLabel}</a>
+  </div>
+  <p class="menu-meta">Vukomerec 36, Zagreb<br />Pon – pet 08:00 – 20:00, subota 08:00 – 14:00</p>
 </dialog>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--color-cream);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--nav-h);
+  }
+  .wordmark {
+    display: grid;
+    gap: 4px;
+    line-height: 1;
+  }
+  .wordmark-name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-dark);
+    white-space: nowrap;
+  }
+  /* Part of the logo lockup, so it keeps the capitals of the original mark. */
+  .wordmark-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-brown);
+  }
+  .links ul {
+    display: flex;
+    gap: 4px;
+  }
+  .links a {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 18px;
+    font-size: 15px;
+    color: var(--color-dark);
+    transition:
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
+  }
+  .links a:hover {
+    background: var(--color-beige);
+    color: var(--color-dark);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .phone {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-brown);
+  }
+  .phone:hover {
+    color: var(--color-dark);
+  }
+  .menu-toggle {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border-radius: 22px;
+    color: var(--color-dark);
+  }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 var(--gutter) 32px;
+    border: 0;
+    color: var(--color-dark);
+    background: var(--color-cream);
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu-in 200ms var(--ease);
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  .menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+  }
+  .menu-top .menu-toggle {
+    display: grid;
+  }
+  .menu nav {
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .menu nav a {
+    display: block;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-size: 28px;
+    line-height: 36px;
+    color: var(--color-dark);
+  }
+  .menu-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .menu-meta {
+    margin-top: auto;
+    padding-top: 32px;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 1080px) {
+    .phone {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .links,
+    .actions {
+      display: none;
+    }
+    .menu-toggle {
+      display: grid;
+    }
+    .wordmark-name {
+      font-size: 24px;
+    }
+  }
+</style>
+
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('#mobile-menu-btn')!;
   const menu = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
   const close = () => menu.close();
+
   toggle.addEventListener('click', () => {
     menu.showModal();
     toggle.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
   });
   document.querySelector('#mobile-menu-close')!.addEventListener('click', close);
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
-  menu.addEventListener('click', event => { if (event.target === menu) close(); });
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
   menu.addEventListener('close', () => {
     toggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
     toggle.focus();
   });
-  window.matchMedia('(min-width: 1000px)').addEventListener('change', event => { if (event.matches && menu.open) close(); });
+  // The menu only exists below 860px; close it if the window grows past that while it is open.
+  window.matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
+    if (event.matches && menu.open) close();
+  });
 </script>

@@ -1,23 +1,127 @@
-<section id="o-nama" class="section-shell about-section" aria-labelledby="about-heading">
-  <figure class="about-image">
-    <img
-      src="/salon/salon-interior-v3.jpg"
-      alt="Frizerska radna mjesta i prostor salona Hair by Marie u Vukomercu"
-      loading="lazy"
-      width="1200"
-      height="1600"
-    />
-    <figcaption>Hair by Marie / Vukomerec 36, Zagreb</figcaption>
-  </figure>
-  <div class="about-copy">
-    <p class="section-kicker">Salon</p>
-    <h2 id="about-heading" class="section-heading">Tvoj frizer<br /><em>na Vukomercu.</em></h2>
-    <p class="section-intro">Hair by Marie je frizerski salon na adresi Vukomerec 36 u Zagrebu. Šišamo, bojamo i oblikujemo kosu, a za njegu koristimo Kevin Murphy proizvode.</p>
-    <p>Ne znaš koju uslugu rezervirati? Nazovi nas i reci što želiš napraviti s kosom.</p>
-    <a href="tel:+385919307334" class="text-link">+385 91 930 7334 <span aria-hidden="true">↗</span></a>
-    <div class="about-product-note">
-      <span>Njega u salonu</span>
-      <p>KEVIN.MURPHY</p>
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="o-nama" class="section" aria-labelledby="about-heading">
+  <div class="container about">
+    <figure class="photo">
+      <div class="arch">
+        <img
+          src="/salon/salon-interior-v3.jpg"
+          alt="Frizerska radna mjesta i prostor salona Hair by Marie u Vukomercu"
+          loading="lazy"
+          decoding="async"
+          width="900"
+          height="1200"
+        />
+      </div>
+      <figcaption>Hair by Marie, Vukomerec 36, Zagreb</figcaption>
+    </figure>
+
+    <div class="copy">
+      <p class="eyebrow">Salon</p>
+      <h2 id="about-heading" class="h2">Tvoj frizer na Vukomercu</h2>
+      <p class="lead">Hair by Marie je frizerski salon na adresi Vukomerec 36 u Zagrebu. Šišamo, bojamo i oblikujemo kosu, a za njegu koristimo Kevin Murphy proizvode.</p>
+      <p class="body">Ne znaš koju uslugu rezervirati? Nazovi nas i reci što želiš napraviti s kosom.</p>
+      <a class="link num" href={site.phoneHref}><Icon name="phone" size={16} /> {site.phoneLabel}</a>
+
+      <dl class="note">
+        <dt>Njega u salonu</dt>
+        <dd>KEVIN.MURPHY</dd>
+      </dl>
     </div>
   </div>
 </section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(40px, 8vw, 112px);
+  }
+  .photo {
+    position: relative;
+    max-width: 460px;
+  }
+  .arch {
+    aspect-ratio: 4 / 5;
+    background: var(--color-linen);
+  }
+  /* The offset hairline from the brand visual: the same arch, drawn once more behind the photo. */
+  .arch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-gold);
+    border-radius: inherit;
+    transform: translate(16px, 16px);
+    z-index: -1;
+  }
+  .photo {
+    isolation: isolate;
+  }
+  figcaption {
+    margin-top: 32px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-muted);
+  }
+  .copy .eyebrow {
+    margin-bottom: 20px;
+  }
+  .copy .lead {
+    margin-top: 28px;
+  }
+  .body {
+    max-width: 34rem;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--color-muted);
+  }
+  .copy .link {
+    margin-top: 28px;
+  }
+  .note {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 34rem;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .note dt {
+    font-size: 15px;
+    color: var(--color-muted);
+  }
+  .note dd {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-dark);
+  }
+
+  @media (max-width: 860px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .photo {
+      width: calc(100% - 16px);
+      max-width: 400px;
+    }
+    .arch::after {
+      transform: translate(12px, 12px);
+    }
+    figcaption {
+      margin-top: 28px;
+    }
+    .note {
+      margin-top: 40px;
+    }
+  }
+</style>

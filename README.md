@@ -54,11 +54,20 @@ CSV columns are category, service name, numeric retail EUR amount, promotion fla
 
 Official requirements: [additional prices, NN 101/2026-1212](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1212.html), [CSV/XML publication, NN 101/2026-1213](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_101_1213.html). Both obligations begin **17 November 2026**, under the [additional-price postponement](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_110_1309.html) and [publication postponement](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_09_110_1310.html).
 
-## Salon photos
+## Photos
 
-The hero/about salon visuals should be local optimized assets, not remote stock photos.
+Only the salon's own photos are used: the interior shots in `public/salon/` and the work photos in `public/instagram/`.
 
-Current optimized asset paths:
+- Hero: `public/hero/salon-*.webp` is the salon scene (from `public/salon/salon-hero-v2.jpg`) and
+  `public/hero/client-cutout-*.webp` is the client in front of it, cut out of `public/instagram/06-3839764342870958423.jpg`.
+  Both are built by `scripts/hero-cutout.py` (local tools only; the usage is in the file) and committed. The site build does not run it.
+- Salon section: `public/salon/salon-interior-v3.jpg`.
+- Share image (`og:image`) and structured data: `public/salon/salon-hero-v2.jpg`.
 
-- `public/salon/salon-hero-v2.jpg`
-- `public/salon/salon-interior-v3.jpg`
+## Design
+
+The look is the first design of the site (cream, brown and gold, Playfair Display with DM Sans, arch photo frames),
+rebuilt in November 2026. Tokens and shared pieces (buttons, links, the arch) are in `src/styles/global.css`;
+each section keeps its own styles in its component. Booking link, phone and menu items are in `src/data/site.ts`.
+
+Fonts are served from `public/fonts/` (SIL Open Font License, see `public/fonts/OFL.txt`), so the page loads nothing from other hosts.

@@ -27,3 +27,14 @@
 - Production-build screenshots in `docs/redesign-screenshots/`: homepage, services, gallery, salon, pricing and contact at 1440 and 390 px. Inspected layout/crops/type and corrected mobile service alignment. Checked overflow at 320, 390, 768, 1024 and 1440 px.
 - Browser checks: menu open/Escape/focus return, service category deep link, CSV HTTP 200 with 75 lines (header + 74 services), all 74 rendered price rows, no broken images, valid HairSalon JSON-LD and noindex 404 with home link. External booking/map destinations preserved, no reservation submitted.
 - `pnpm lint`: zero errors/warnings/hints. `pnpm build`: passes including CSV validation. `git diff --check`: clean. Stopped preview/dev servers after review. No deployment.
+
+## Design restore (branch `design-restore`, 14 Nov 2026)
+- Request: go back to the first design, with the salon as the hero image and the client from the current hero laid over it.
+- Old design = everything before `6ce2424`. Built on `3449980` (its last state: same look as April, plus anchor prices, CSV and SEO).
+- Kept from the current site: all copy, the 74 services and both price columns, CSV download and archive, contact data, structured data, meta tags, 404, native `details` price list and `dialog` menu.
+- Brought back from the first design: cream / brown / gold palette, Playfair Display + DM Sans, arch photo frames, pill buttons, the star, "Beauty & Health" under the name, a call button next to each booking button (client request, April).
+- Not brought back: the 10/10 rating, review quotes and "100% zadovoljnih" (unverified, removed in the redesign on purpose), floating badge cards, colour blobs, the bouncing scroll hint, icon tiles, the Google Maps iframe (the address links to Maps instead).
+- Hero: `public/hero/`, built by `scripts/hero-cutout.py`. Salon photo softened and darkened with one warm tone; client cut out locally with rembg (BiRefNet), chair keyed out, cropped above the chair line.
+- Changes to wording are limited to: one label for the booking action ("Rezerviraj termin"), no full stop at the end of section headings, "15 €" with a space in the price table (display only; `pricing.json` and the CSV are untouched), four more gallery photos with descriptive captions.
+- Fonts moved from Google Fonts to `public/fonts/`. No dependency changes (`pnpm add` would have bumped Astro and Tailwind through the `latest` ranges, so the font files are copied in instead).
+- Checked in a browser: menu open / Escape / focus return, service → price category deep link, 74 price rows, CSV 200 with 75 lines, no broken images, no requests to other hosts, no horizontal overflow from 320 to 1920 px.

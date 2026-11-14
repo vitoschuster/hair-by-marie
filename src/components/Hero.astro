@@ -1,17 +1,386 @@
-<section class="hero section-shell" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="section-kicker"><span class="location-dot" aria-hidden="true"></span> Vukomerec 36, Zagreb</p>
-    <h1 id="hero-title">Nova boja.<br />Ili&nbsp;<em>samo<br />vrhovi.</em></h1>
-    <p class="hero-description">Šišanje, bojanje i njega kose na Vukomercu. Za malu promjenu ili onu o kojoj već dugo razmišljaš.</p>
-    <div class="hero-actions">
-      <a href="https://www.sredime.hr/zagreb/salon-hair-by-marie" target="_blank" rel="noopener noreferrer" class="button">Pronađi svoj termin <span aria-hidden="true">↗</span></a>
-      <a href="#cjenik" class="text-link">Pogledaj cjenik <span aria-hidden="true">↓</span></a>
+---
+import Icon from './Icon.astro';
+import Star from './Star.astro';
+import { site } from '../data/site';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="panel">
+    <!-- The salon is the scene. The client in front of it is cut out of one of the salon's own work photos
+         (public/instagram/06-…jpg); see scripts/hero-cutout.py for how the cut-out was made. -->
+    <img
+      class="scene"
+      src="/hero/salon-1800.webp"
+      srcset="/hero/salon-1100.webp 1100w, /hero/salon-1800.webp 1800w"
+      sizes="100vw"
+      width="1800"
+      height="1350"
+      alt="Salon Hair by Marie: ogledala u zlatnim okvirima, police s proizvodima i frizerske stolice"
+      fetchpriority="high"
+      decoding="async"
+    />
+
+    <!-- Same width as the page container, so the headline lines up with the logo and the client with the booking button. -->
+    <div class="inner">
+      <div class="copy">
+        <p class="place">Frizerski salon · Vukomerec 36, Zagreb</p>
+        <h1 id="hero-title">
+          Nova boja.<br />
+          <em>Ili samo vrhovi.</em><Star size={28} />
+        </h1>
+        <p class="intro">Šišanje, bojanje i njega kose na Vukomercu. Za malu promjenu ili onu o kojoj već dugo razmišljaš.</p>
+        <div class="actions">
+          <a class="btn btn-light" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
+            Rezerviraj termin <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="btn btn-outline-light" href={site.phoneHref}>
+            <Icon name="phone" size={16} /> Nazovi nas
+          </a>
+        </div>
+      </div>
+
+      <img
+        class="client"
+        src="/hero/client-cutout-776.webp"
+        srcset="/hero/client-cutout-520.webp 520w, /hero/client-cutout-776.webp 776w"
+        sizes="(max-width: 860px) 300px, 560px"
+        width="776"
+        height="994"
+        alt="Bakrena boja i mekani valovi na dugoj kosi, rad salona Hair by Marie"
+        decoding="async"
+      />
+
+      <p class="caption">
+        Na fotografiji: bakrena boja i valovi, rad našeg salona.
+        <a href="#galerija">Pogledaj radove</a>
+      </p>
     </div>
-    <p class="hero-footnote">Hair by Marie <span aria-hidden="true">/</span> Šišanje · Bojanje · Njega</p>
   </div>
-  <figure class="hero-photo">
-    <img src="/instagram/06-3839764342870958423.jpg" alt="Bakrena boja i mekani valovi na dugoj kosi, rad salona Hair by Marie" width="1080" height="1350" fetchpriority="high" />
-    <figcaption><span>Iz našeg salona</span><a href="#galerija">Pogledaj radove <span aria-hidden="true">↗</span></a></figcaption>
-  </figure>
 </section>
-<div class="salon-strip section-shell"><p>Dobro došla u Hair by Marie.</p><span>Vukomerec, Zagreb</span><a href="#kontakt">Kako do nas <span aria-hidden="true">↗</span></a></div>
+
+<div class="container welcome">
+  <p class="welcome-title">Dobro došla u Hair by Marie</p>
+  <dl>
+    <div>
+      <dt>Adresa</dt>
+      <dd>Vukomerec 36, Zagreb</dd>
+    </div>
+    <div>
+      <dt>Radno vrijeme</dt>
+      <dd class="num">Pon – pet 08:00 – 20:00<br />Subota 08:00 – 14:00</dd>
+    </div>
+    <div>
+      <dt>Rezervacije</dt>
+      <dd>Online na SrediMe ili<br /><a class="num" href={site.phoneHref}>{site.phoneLabel}</a></dd>
+    </div>
+  </dl>
+  <a class="link" href="#kontakt">Kako do nas <Icon name="arrow-down" size={16} /></a>
+</div>
+
+<style>
+  .hero {
+    --inset: clamp(12px, 1.7vw, 24px);
+    max-width: 1760px;
+    margin-inline: auto;
+    padding-inline: var(--inset);
+  }
+  .panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-height: clamp(600px, calc(100svh - var(--nav-h) - var(--inset)), 820px);
+    overflow: hidden;
+    border-radius: clamp(20px, 2.4vw, 32px);
+    background: var(--color-dark);
+    color: var(--color-cream);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 42%;
+  }
+  /* One warm dark tone at two strengths: heavy where the text sits, light where the room should show. */
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(33 19 10 / 0.88) 0%, rgb(33 19 10 / 0.74) 40%, rgb(33 19 10 / 0.28) 70%, rgb(33 19 10 / 0.2) 100%),
+      linear-gradient(0deg, rgb(33 19 10 / 0.56) 0%, rgb(33 19 10 / 0) 36%);
+  }
+  .inner {
+    position: relative;
+    display: grid;
+    align-items: center;
+    align-self: stretch;
+    width: min(1200px, 100% - 2 * (var(--gutter) - var(--inset)));
+    margin-inline: auto;
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+    width: min(58%, 44rem);
+    padding-block: 72px 96px;
+  }
+  .place {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: rgb(253 249 245 / 0.82);
+  }
+  .place::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--color-gold);
+  }
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(44px, 5.6vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--color-cream);
+  }
+  h1 em {
+    color: var(--color-gold);
+    white-space: nowrap;
+  }
+  h1 :global(.star) {
+    display: inline-block;
+    margin-left: 0.14em;
+    vertical-align: 0.72em;
+    width: 0.3em;
+    height: 0.3em;
+  }
+  .intro {
+    max-width: 30rem;
+    margin-top: 24px;
+    font-size: 18px;
+    line-height: 28px;
+    color: rgb(253 249 245 / 0.86);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .client {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: auto;
+    height: min(91%, 56vw);
+    filter: drop-shadow(0 16px 32px rgb(20 10 4 / 0.45));
+  }
+  .caption {
+    position: absolute;
+    left: 0;
+    bottom: 28px;
+    z-index: 1;
+    font-size: 13px;
+    line-height: 20px;
+    color: rgb(253 249 245 / 0.72);
+  }
+  .caption a {
+    margin-left: 4px;
+    color: var(--color-cream);
+    text-decoration: underline;
+    text-decoration-color: rgb(253 249 245 / 0.45);
+    text-underline-offset: 4px;
+  }
+  .caption a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* One entrance, on load only. */
+  @media (prefers-reduced-motion: no-preference) {
+    .copy > * {
+      animation: rise 500ms var(--ease) backwards;
+    }
+    .copy > :nth-child(2) {
+      animation-delay: 50ms;
+    }
+    .copy > :nth-child(3) {
+      animation-delay: 100ms;
+    }
+    .copy > :nth-child(4) {
+      animation-delay: 150ms;
+    }
+    .client {
+      animation: settle 700ms var(--ease) backwards;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) auto;
+    align-items: center;
+    gap: 32px 48px;
+    padding-block: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .welcome-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--color-dark);
+  }
+  .welcome dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+  .welcome dt {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-muted);
+  }
+  .welcome dd {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-dark);
+  }
+  .welcome dd a {
+    text-decoration: underline;
+    text-decoration-color: rgb(44 26 14 / 0.3);
+    text-underline-offset: 4px;
+  }
+  .welcome dd a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 1080px) {
+    .welcome {
+      grid-template-columns: 1fr auto;
+    }
+    .welcome dl {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .intro {
+      max-width: 24rem;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .panel {
+      align-items: start;
+      min-height: 0;
+    }
+    .scene {
+      object-position: 33% 50%;
+    }
+    .panel::before {
+      background: linear-gradient(180deg, rgb(33 19 10 / 0.9) 0%, rgb(33 19 10 / 0.8) 46%, rgb(33 19 10 / 0.36) 74%, rgb(33 19 10 / 0.5) 100%);
+    }
+    .inner {
+      display: block;
+      width: calc(100% - 48px);
+    }
+    .copy {
+      width: auto;
+      padding-block: 40px 0;
+    }
+    .place::before {
+      width: 20px;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(36px, 11.4vw, 48px);
+    }
+    .intro {
+      max-width: 30rem;
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 26px;
+    }
+    .actions {
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .client {
+      position: relative;
+      display: block;
+      width: min(82%, 320px);
+      height: auto;
+      margin: 32px -12px 0 auto;
+    }
+    .caption {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .actions .btn {
+      padding-inline: 16px;
+    }
+    .actions .btn-light :global(.icon) {
+      display: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .place::before,
+    .actions .btn-outline-light :global(.icon) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .welcome {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-block: 32px;
+    }
+    /* On a phone the three facts become rows: label on the left, value on the right. */
+    .welcome dl {
+      grid-row: auto;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .welcome dl > div {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .welcome dt {
+      line-height: 22px;
+    }
+    .welcome dd {
+      margin-top: 0;
+    }
+    .welcome .link {
+      justify-self: start;
+    }
+  }
+</style>

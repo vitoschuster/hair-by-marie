@@ -2,9 +2,32 @@
 // A real 404: without this file Cloudflare Pages answers every unknown URL (robots.txt, sitemap.xml, typos) with the home page and a 200.
 import Layout from '../layouts/Layout.astro';
 ---
+
 <Layout title="Stranica nije pronađena – Hair by Marie" noindex>
-  <main id="main-content" class="min-h-screen grid place-content-center gap-6 px-6 text-center bg-cream">
-    <h1 class="font-serif text-4xl lg:text-5xl font-semibold" style="color: var(--color-dark)">Stranica nije pronađena</h1>
-    <p class="font-sans"><a href="/" class="underline" style="color: var(--color-dark)">Natrag na Hair by Marie</a></p>
+  <main id="main-content" class="missing">
+    <p class="eyebrow">Greška 404</p>
+    <h1>Stranica nije pronađena</h1>
+    <p class="lead">Adresa je možda krivo upisana ili stranica više ne postoji.</p>
+    <a href="/" class="btn btn-primary">Natrag na Hair by Marie</a>
   </main>
 </Layout>
+
+<style>
+  .missing {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    min-height: 100svh;
+    padding: 24px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .btn {
+    margin-top: 12px;
+  }
+</style>

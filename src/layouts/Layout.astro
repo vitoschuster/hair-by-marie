@@ -67,13 +67,10 @@ const salon = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;450;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts: self-hosted (public/fonts). Only the two files the first screen needs are preloaded. -->
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fdf9f5" />
 
     <!-- Schema.org -->
     <!-- set:html, not {…} inside the tag: Astro leaves script contents untouched, so the old version shipped the literal expression and the JSON never parsed. -->

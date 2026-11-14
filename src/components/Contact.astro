@@ -1,10 +1,143 @@
-<section id="kontakt" class="contact-section" aria-labelledby="contact-title">
-  <div class="section-shell">
-    <div class="contact-heading"><p class="section-kicker">Vidimo se na Vukomercu</p><h2 id="contact-title">Pronađi svoj<br /><em>sljedeći termin.</em></h2><div class="contact-actions"><a class="button button-light" href="https://www.sredime.hr/zagreb/salon-hair-by-marie" target="_blank" rel="noopener noreferrer">Rezerviraj na SrediMe <span aria-hidden="true">↗</span></a><a class="contact-phone" href="tel:+385919307334">ili nazovi +385 91 930 7334</a></div></div>
-    <div class="contact-details">
-      <div><h3>Adresa</h3><p>Vukomerec 36<br />10000 Zagreb</p><a class="text-link" href="https://maps.google.com/?q=Vukomerec+36,+10000+Zagreb" target="_blank" rel="noopener noreferrer">Otvori kartu <span aria-hidden="true">↗</span></a></div>
-      <div><h3>Radno vrijeme</h3><dl class="opening-hours"><div><dt>Pon – pet</dt><dd>08:00 – 20:00</dd></div><div><dt>Subota</dt><dd>08:00 – 14:00</dd></div><div><dt>Nedjelja</dt><dd>Zatvoreno</dd></div></dl></div>
-      <div><h3>Prije dolaska</h3><p>Odaberi uslugu i termin na SrediMe. Ne znaš što rezervirati? Nazovi nas.</p><p class="payment-note">Plaćanje gotovinom i karticama.</p></div>
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="kontakt" class="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="top">
+      <div>
+        <p class="eyebrow">Vidimo se na Vukomercu</p>
+        <h2 id="contact-title">Pronađi svoj <em>sljedeći termin</em></h2>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
+          Rezerviraj na SrediMe <Icon name="arrow-up-right" size={16} />
+        </a>
+        <a class="btn btn-outline-light num" href={site.phoneHref}><Icon name="phone" size={16} /> {site.phoneLabel}</a>
+      </div>
+    </div>
+
+    <div class="details">
+      <div>
+        <h3>Adresa</h3>
+        <p>Vukomerec 36<br />10000 Zagreb</p>
+        <a class="map" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">Otvori kartu <Icon name="arrow-up-right" size={16} /></a>
+      </div>
+      <div>
+        <h3>Radno vrijeme</h3>
+        <dl class="hours num">
+          <div><dt>Pon – pet</dt><dd>08:00 – 20:00</dd></div>
+          <div><dt>Subota</dt><dd>08:00 – 14:00</dd></div>
+          <div><dt>Nedjelja</dt><dd>Zatvoreno</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Prije dolaska</h3>
+        <p>Odaberi uslugu i termin na SrediMe. Ne znaš što rezervirati? Nazovi nas.</p>
+        <p class="payment">Plaćanje gotovinom i karticama.</p>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .contact {
+    padding-block: var(--section) clamp(56px, 6vw, 80px);
+    background: var(--color-dark);
+    color: var(--color-cream);
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 40px 64px;
+    padding-bottom: clamp(48px, 6vw, 80px);
+  }
+  .eyebrow {
+    margin-bottom: 20px;
+    color: var(--color-gold);
+  }
+  h2 {
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--color-cream);
+  }
+  h2 em {
+    color: var(--color-gold);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+  .details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line-on-dark);
+  }
+  h3 {
+    margin-bottom: 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 20px;
+    color: rgb(253 249 245 / 0.64);
+  }
+  p,
+  .hours {
+    max-width: 20rem;
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .map {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-gold);
+    border-bottom: 1px solid rgb(196 149 106 / 0.45);
+    transition: border-color 160ms var(--ease);
+  }
+  .map:hover {
+    border-color: currentColor;
+  }
+  .hours > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .hours > div + div {
+    margin-top: 4px;
+  }
+  .payment {
+    margin-top: 12px;
+    color: rgb(253 249 245 / 0.64);
+  }
+
+  @media (max-width: 860px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .details {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+    }
+    .details > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 480px) {
+    .actions .btn {
+      flex: 1 1 100%;
+    }
+    .details {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

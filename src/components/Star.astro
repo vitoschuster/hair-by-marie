@@ -1,0 +1,11 @@
+---
+// The four-point star from the salon's own visual (see "design inspo.png"). Used as the brand mark, nowhere else.
+interface Props {
+  size?: number;
+}
+const { size = 24 } = Astro.props;
+---
+
+<svg class="star" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 0c.75 6.75 5.25 11.25 12 12-6.75.75-11.25 5.25-12 12-.75-6.75-5.25-11.25-12-12 6.75-.75 11.25-5.25 12-12z" />
+</svg>

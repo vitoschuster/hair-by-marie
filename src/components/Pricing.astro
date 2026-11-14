@@ -1,23 +1,295 @@
 ---
+import Icon from './Icon.astro';
 import pricing from '../data/pricing.json';
 import priceLists from '../data/price-lists.json';
+import { site } from '../data/site';
+
 const latest = priceLists.lists[0];
+// Display only: the data (and the CSV built from it) keep "15€"; on the page it reads "15 €", like the overview above.
+const euro = (amount: string) => amount.replace('€', '\u00a0€');
+// Keep the date on one line.
+const anchorDate = pricing.anchorDateLabel.replaceAll(' ', '\u00a0');
 ---
-<section id="cjenik" class="pricing-section section-shell" aria-labelledby="pricing-title">
-  <div class="pricing-intro"><p class="section-kicker">Cjenik</p><h2 id="pricing-title" class="section-heading">Prije nego<br /><em>sjedneš u stolac.</em></h2><p class="section-intro">Odaberi uslugu za pregled cijena. Sve cijene uključuju PDV, a svaka se usluga naplaćuje zasebno.</p><a class="text-link" href={latest.url} download>Preuzmi cjenik (CSV) <span aria-hidden="true">↓</span></a><p class="price-explanation">Uz aktualne cijene prikazane su i sidrene cijene na {pricing.anchorDateLabel}</p>
-  {priceLists.lists.length > 1 && <details class="price-archive"><summary>Arhiva cjenika</summary><ul>{priceLists.lists.slice(1).map(list => <li><a href={list.url} download>Cjenik — {list.publishedDateLabel}</a></li>)}</ul></details>}
-  </div>
-  <div class="price-categories">
-    {pricing.categories.map((category, i) => <details id={`cjenik-${category.id}`} class="price-category" name="price-category" open={i === 0}><summary><span class="price-number">0{i + 1}</span><h3>{category.label}</h3><span class="price-count">{category.services.length} usluga</span><span class="price-toggle" aria-hidden="true">+</span></summary><div class="price-table-wrap"><table><caption class="sr-only">{category.label} — aktualne i sidrene cijene na {pricing.anchorDateLabel}</caption><thead><tr><th scope="col">Usluga</th><th scope="col" class="duration">Trajanje</th><th scope="col">Cijena</th><th scope="col">Sidrena<span>{pricing.anchorDateLabel}</span></th></tr></thead><tbody>{category.services.map(service => <tr><th scope="row">{service.name}</th><td class="duration">{service.duration}</td><td>{service.price}</td><td>{service.anchorPrice}</td></tr>)}</tbody></table></div></details>)}
-    <p class="pricing-note">Cijena ovisi o odabranoj usluzi, dužini i gustoći kose. Za pomoć pri odabiru nazovi <a href="tel:+385919307334">+385 91 930 7334</a>.</p>
+
+<section id="cjenik" class="section section-beige" aria-labelledby="pricing-title">
+  <div class="container pricing">
+    <div class="intro">
+      <p class="eyebrow">Cjenik</p>
+      <h2 id="pricing-title" class="h2">Prije nego sjedneš u stolac</h2>
+      <p class="lead">Odaberi uslugu za pregled cijena. Sve cijene uključuju PDV, a svaka se usluga naplaćuje zasebno.</p>
+      <a class="link" href={latest.url} download>Preuzmi cjenik (CSV) <Icon name="download" size={16} /></a>
+      <p class="small">Uz aktualne cijene prikazane su i sidrene cijene na {anchorDate}</p>
+      {
+        priceLists.lists.length > 1 && (
+          <details class="archive">
+            <summary>Arhiva cjenika</summary>
+            <ul>
+              {priceLists.lists.slice(1).map((list) => (
+                <li>
+                  <a href={list.url} download>
+                    Cjenik, {list.publishedDateLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
+    </div>
+
+    <div class="categories">
+      {
+        pricing.categories.map((category, i) => (
+          <details id={`cjenik-${category.id}`} class="category" name="price-category" open={i === 0}>
+            <summary>
+              <h3>{category.label}</h3>
+              <span class="count num">{category.services.length} usluga</span>
+              <span class="toggle"><Icon name="plus" size={20} /></span>
+            </summary>
+            <div class="sheet">
+              <table class="num">
+                <caption class="sr-only">
+                  {category.label}: aktualne i sidrene cijene na {anchorDate}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Usluga</th>
+                    <th scope="col" class="duration">Trajanje</th>
+                    <th scope="col">Cijena</th>
+                    <th scope="col">
+                      Sidrena<span>{anchorDate}</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {category.services.map((service) => (
+                    <tr>
+                      <th scope="row">{service.name}</th>
+                      <td class="duration">{service.duration}</td>
+                      <td class="price">{euro(service.price)}</td>
+                      <td>{euro(service.anchorPrice)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        ))
+      }
+      <p class="small note">
+        Cijena ovisi o odabranoj usluzi, dužini i gustoći kose. Za pomoć pri odabiru nazovi{' '}
+        <a href={site.phoneHref}>{site.phoneLabel}</a>.
+      </p>
+    </div>
   </div>
 </section>
 
+<style>
+  .pricing {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(40px, 7vw, 96px);
+  }
+  .intro {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+  .intro .eyebrow {
+    margin-bottom: 20px;
+  }
+  .intro .h2 {
+    font-size: clamp(34px, 3.6vw, 48px);
+  }
+  .intro .lead {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .intro .link {
+    margin-top: 24px;
+  }
+  .small {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-muted);
+  }
+  .intro .small {
+    max-width: 22rem;
+    margin-top: 24px;
+  }
+  .archive {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--color-muted);
+  }
+  .archive summary {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .archive ul {
+    margin-top: 8px;
+  }
+  .archive li {
+    padding-block: 4px;
+  }
+  .archive a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .category {
+    border-top: 1px solid var(--line);
+  }
+  .category:last-of-type {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: 20px;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  h3 {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+    transition: color 160ms var(--ease);
+  }
+  summary:hover h3 {
+    color: var(--color-brown);
+  }
+  .count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: var(--color-brown);
+    transition:
+      transform 200ms var(--ease),
+      background-color 160ms var(--ease);
+  }
+  summary:hover .toggle {
+    background: var(--color-cream);
+  }
+  .category[open] .toggle {
+    transform: rotate(45deg);
+  }
+
+  .sheet {
+    margin-bottom: 24px;
+    padding: 4px 20px 8px;
+    border-radius: 16px;
+    background: var(--color-cream);
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  th,
+  td {
+    padding: 12px 0 12px 16px;
+    font-weight: 400;
+    text-align: right;
+    vertical-align: top;
+  }
+  th:first-child {
+    width: 50%;
+    padding-left: 0;
+    text-align: left;
+  }
+  thead th {
+    padding-block: 16px 12px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--line);
+  }
+  thead th span {
+    display: block;
+    white-space: nowrap;
+  }
+  tbody tr:not(:last-child) > * {
+    border-bottom: 1px solid rgb(44 26 14 / 0.08);
+  }
+  tbody th {
+    color: var(--color-dark);
+  }
+  tbody td {
+    white-space: nowrap;
+    color: var(--color-muted);
+  }
+  tbody .price {
+    font-weight: 500;
+    color: var(--color-dark);
+  }
+  .duration {
+    width: 18%;
+  }
+  .note {
+    margin-top: 24px;
+  }
+  .note a {
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .pricing {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .intro {
+      position: static;
+    }
+    .intro .small {
+      max-width: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .duration {
+      display: none;
+    }
+    .sheet {
+      padding: 0 16px 4px;
+    }
+    table {
+      font-size: 15px;
+    }
+    th:first-child {
+      width: 54%;
+    }
+    th,
+    td {
+      padding-left: 8px;
+    }
+    h3 {
+      font-size: 24px;
+    }
+  }
+</style>
+
 <script>
+  // A service on the page links to its category here (#cjenik-bojanje); open it when it is the target.
   function revealPriceCategory() {
-    const id = window.location.hash.slice(1);
-    const category = document.getElementById(id);
-    if (category instanceof HTMLDetailsElement && category.classList.contains('price-category')) category.open = true;
+    const category = document.getElementById(window.location.hash.slice(1));
+    if (category instanceof HTMLDetailsElement && category.classList.contains('category')) category.open = true;
   }
   revealPriceCategory();
   window.addEventListener('hashchange', revealPriceCategory);
